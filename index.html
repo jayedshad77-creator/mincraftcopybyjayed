@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyRealm</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div id="crosshair">+</div>
+    
+    <div id="stats-container">
+        <div class="stat-bar"><div id="health-fill" class="fill red"></div></div>
+        <div class="stat-bar"><div id="hunger-fill" class="fill brown"></div></div>
+    </div>
+
+    <div id="hotbar" class="inventory-container"></div>
+    <div id="cursor-item" class="slot" style="display: none;"></div>
+
+    <div id="inventory-screen" style="display: none;" class="ui-screen">
+        <div class="inventory-window">
+            <h2>Inventory</h2>
+            <div id="inventory-grid" class="inventory-container"></div>
+            <p>Press 'E' or 'ESC' to close</p>
+        </div>
+    </div>
+
+    <div id="crafting-screen" style="display: none;" class="ui-screen">
+        <div class="inventory-window">
+            <h2>Crafting</h2>
+            <div class="crafting-layout">
+                <div id="crafting-grid" class="inventory-container crafting-3x3"></div>
+                <div class="crafting-arrow">➔</div>
+                <div id="crafting-output" class="inventory-container output-slot"></div>
+            </div>
+            <div id="crafting-inventory" class="inventory-container" style="margin-top: 20px;"></div>
+            <p>Left Click: Move Stack | Right Click: Place 1 / Take Half</p>
+            <p>Press 'C' or 'ESC' to close</p>
+        </div>
+    </div>
+
+    <div id="trade-screen" style="display: none;" class="ui-screen">
+        <div class="inventory-window">
+            <h2 id="trade-title">Villager</h2>
+            <div class="crafting-layout" style="margin: 20px 0;">
+                <div id="trade-cost" class="slot"></div>
+                <div class="crafting-arrow">➔</div>
+                <div id="trade-result" class="slot"></div>
+            </div>
+            <button id="trade-btn" style="padding: 10px 20px; font-weight: bold; cursor: pointer;">Trade</button>
+            <div id="trade-inventory" class="inventory-container" style="margin-top: 20px;"></div>
+            <p>Press 'ESC' to close</p>
+        </div>
+    </div>
+
+    <div id="ui-layer" class="ui-screen">
+        <div class="menu">
+            <h1>SkyRealm</h1>
+            <p>Click to Play</p>
+            <p class="controls-text">
+               WASD to move | F to toggle Fly<br><br>
+               SPACE jump | SHIFT sneak<br>
+               LEFT CLICK to mine/attack | RIGHT CLICK to place/trade/eat<br>
+               1-9 / SCROLL hotbar | E to open inventory | C to open crafting
+            </p>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
